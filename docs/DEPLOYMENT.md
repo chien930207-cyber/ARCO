@@ -1,13 +1,33 @@
-# Publishing the update
+# Deployment & Build
 
-For an existing deployment, export a learning backup from Settings, then upload this entire package to the existing website publishing location. Replace `index.html` and upload `icons/`, `site.webmanifest`, `favicon.ico` and `apple-touch-icon.png` together. The interface, question banks, translations and scene images remain embedded in the HTML; the new logo files are external and must remain beside it.
+ARCO is a pure static web application deployed to GitHub Pages via GitHub Actions (`.github/workflows/deploy.yml`).
 
-To keep the repository maintainable, also upload `src/`, `locales/`, `build.py`, the README files and documentation. Keep your own `CNAME`, repository settings and deployment workflow. Upload extracted files, not just the ZIP.
+## Repository layout
 
-For a new GitHub Pages repository, place `index.html` at the published root and configure Pages to publish that directory. No npm installation or build job is required to use the delivered HTML. `python build.py` is needed only after changing source or translation files.
+- `index.html`: Static entry point and metadata.
+- `arco-styles-r4.css`: Application stylesheet.
+- `arco-runtime-r4.js`: Core client runtime (`ArcoLoader`, `ArcoAudio`, `ArcoIcons`, `ArcoVisual`, `ArcoNotation`, `ArcoDialogs`, app router, `ArcoPractice`, `ArcoPlacement`, `ArcoDuelEngine`, `ArcoDuel`, `ArcoI18n`, `ArcoMusic`, `ArcoEngagement`, `ArcoInstall`).
+- `data/`: Split data bundles (`curriculum.js` loaded upfront; `duel-bank.js`, `legacy-questions.js`, `locale-en.js`, and `locale-de.js` loaded on demand).
+- `assets/art/`: Extracted WebP scene illustrations (`piano.webp`, `score.webp`, `city.webp`, `duel.webp`).
+- `icons/`, `favicon.ico`, `apple-touch-icon.png`: App icons and crawler fallbacks.
+- `site.webmanifest`, `sw.js`: PWA manifest (`id: "./"`, `start_url: "./"`, `scope: "./"`) and Service Worker.
 
-Updating the website does not intentionally clear progress. Do not clear browser site data to force an update. A browser refresh or hard reload is different from deleting site storage.
+## Local commands
 
-Before announcing the update, check saved progress, the three language choices, keyboard sound, placement/review screens and a real cross-device duel on the actual published site. Local two-tab tests do not cover every network or firewall.
+```sh
+# Sync sw.js cache key with current asset hashes after editing static files
+python build.py --sync-sw
 
-For this gold-logo release, follow [LOGO-DEPLOYMENT.md](LOGO-DEPLOYMENT.md) and the top-level [UPLOAD.md](../UPLOAD.md). The optional [logo check](../logo-check.html) verifies the deployed references without touching study data.
+# Validate HTML, manifest, assets, SRI, data bundles, and SW cache version
+python build.py --check
+
+# Run dependency-free Python data & release integrity tests
+python tests/smoke_test.py
+
+# Assemble clean publishable files into dist/
+python build.py --dist dist
+```
+
+## GitHub Pages setup
+
+In **Settings → Pages → Build and deployment**, set **Source** to **GitHub Actions**. Pushing to `main` automatically runs validation/tests and deploys only the clean `dist/` artifact without exposing `tests/`, `docs/`, or build scripts.
