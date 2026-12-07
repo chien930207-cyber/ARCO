@@ -47,17 +47,17 @@ jobs:
           node tests/translation.test.cjs
 
       - name: Build clean GitHub Pages artifact
-        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        if: (vars.ENABLE_ACTIONS_PAGES == 'true' || github.event_name == 'workflow_dispatch') && github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         run: python build.py --dist dist --ga-id "${{ vars.GA_MEASUREMENT_ID }}"
 
       - name: Upload Pages artifact
-        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        if: (vars.ENABLE_ACTIONS_PAGES == 'true' || github.event_name == 'workflow_dispatch') && github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@v3
         with:
           path: dist
 
   deploy:
-    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    if: (vars.ENABLE_ACTIONS_PAGES == 'true' || github.event_name == 'workflow_dispatch') && github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     needs: validate-and-build
     environment:
       name: github-pages

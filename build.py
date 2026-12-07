@@ -50,15 +50,21 @@ class Metadata(HTMLParser):
             self.files.add(candidate[2:].split('?', 1)[0])
 
 
+TEXT_EXTS = {'.html', '.css', '.js', '.json', '.webmanifest', '.nojekyll', '.md', '.py'}
+
+
 def compute_assets_hash(asset_paths: list[str]) -> str:
     h = hashlib.sha256()
     for rel in sorted(asset_paths):
         p = ROOT / rel
         if not p.is_file():
             raise ValueError(f'Missing SW asset: {rel}')
+        data = p.read_bytes()
+        if p.suffix.lower() in TEXT_EXTS or p.name == '.nojekyll':
+            data = data.replace(b'\r\n', b'\n')
         h.update(rel.encode('utf-8'))
         h.update(b'\0')
-        h.update(p.read_bytes())
+        h.update(data)
     return h.hexdigest()[:12]
 
 
