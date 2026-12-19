@@ -134,7 +134,7 @@ def validate(sync_sw: bool = False) -> tuple[bytes, str]:
         if not p.is_file() or p.stat().st_size == 0:
             raise ValueError('Missing scene art asset: ' + str(p))
 
-    for df in ['curriculum.js', 'duel-bank.js', 'legacy-questions.js', 'locale-en.js', 'locale-de.js']:
+    for df in ['curriculum.js', 'duel-bank.js', 'legacy-questions.js', 'locale-en.js', 'qr.js']:
         p = ROOT / 'data' / df
         if not p.is_file() or p.stat().st_size == 0:
             raise ValueError('Missing data module: ' + str(p))

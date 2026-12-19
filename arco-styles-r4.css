@@ -585,6 +585,27 @@ html[data-motion="off"] .brandkit-scene .scene-image,html[data-motion="off"] .au
 .piano .white-key,.piano .white-key:hover,.piano .white-key:active,.piano .white-key:focus-visible,.piano .white-key.active{transform:none!important}
 .piano .black-key:active,.piano .black-key.active{background:#d4af7c;border-color:#ebce9d;box-shadow:inset 0 3px 5px #10203340,0 2px 0 #0005}
 .piano .white-key:active,.piano .white-key.active{background:#e0bb82;color:#102033;box-shadow:inset 0 3px 5px #10203325,0 2px 0 #a3abb0}
+/* Subtle desktop-only key hints and tactile lesson practice piano keyboard. */
+.piano .white-key{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;padding:8px 0 9px;gap:3px}
+.piano .black-key{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;padding-bottom:7px}
+.key-hint{display:none;font:600 10px/1.2 system-ui,sans-serif;letter-spacing:0;opacity:.62;padding:1px 4px;border-radius:3px;border:1px solid currentColor;pointer-events:none}
+.piano .black-key .key-hint{color:#cbd5e1;border-color:#64748b}
+.practice-piano{position:relative;display:flex;height:152px;gap:3px;margin:6px 0 8px;isolation:isolate;user-select:none}
+.practice-piano .practice-key{transform:none!important;transition:background-color .12s,box-shadow .12s,border-color .12s}
+.practice-piano .white-key{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:4px;padding:8px 2px 10px;border:1px solid #bac9cd;border-radius:0 0 7px 7px;background:#f8faf9;color:var(--ink);box-shadow:0 3px 0 #c6d0d3}
+.practice-piano .white-key .key-label{font-family:Georgia,serif;font-size:14px;font-weight:600;line-height:1.15;display:flex;flex-direction:column;align-items:center}
+.practice-piano .white-key .key-label small{font-family:var(--sans);font-size:10px;font-weight:400;color:var(--muted)}
+.practice-piano .black-key{position:absolute;top:0;width:10.5%;margin-left:-5.25%;height:61%;z-index:2;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:4px;padding:6px 2px 8px;border:1px solid #2b4254;border-radius:0 0 6px 6px;background:var(--navy);color:#f2efe9;box-shadow:0 3px 0 #0c1722}
+.practice-piano .black-key .key-label{font-size:11px;font-weight:600;line-height:1.2;display:flex;flex-direction:column;align-items:center}
+.practice-piano .black-key .key-label small{font-size:9px;font-weight:400;color:#b8c7d4}
+.practice-piano .white-key:hover{border-color:var(--brass)}
+.practice-piano .black-key:hover{border-color:#d4af7c}
+.practice-piano .white-key.in-tray{background:#efe4cf;border-color:#b9955e;box-shadow:0 3px 0 #b9955e}
+.practice-piano .black-key.in-tray{background:#7d5e31;border-color:#d4af7c;color:#fff7e8;box-shadow:0 3px 0 #4d3819}
+.practice-piano .white-key:active{background:#e0bb82;color:#102033;box-shadow:inset 0 2px 4px #10203325,0 1px 0 #a3abb0}
+.practice-piano .black-key:active{background:#c8a165;color:#102033;border-color:#ebce9d;box-shadow:inset 0 2px 4px #10203335,0 1px 0 #4d3819}
+@media(hover:hover) and (pointer:fine){.key-hint{display:inline-flex;align-items:center;justify-content:center}}
+@media(max-width:680px){.practice-piano{height:132px;gap:2px}.practice-piano .white-key .key-label{font-size:12px}.practice-piano .black-key{width:11.5%;margin-left:-5.75%;height:60%}.practice-piano .black-key .key-label{font-size:10px}.practice-piano .black-key .key-label small{font-size:8px}}
 /* The lesson note pads use the same stationary press feedback. */
 .key-pads .key-pad,.key-pads .key-pad:hover,.key-pads .key-pad:active{transform:none!important}
 
@@ -643,7 +664,7 @@ body.reduce-motion .auto-round-progress>span{animation:none}
 .language-option:hover,.language-option:focus-visible{background:#26364c}
 .language-option.is-active{color:#f6dfb9;background:#d4af7c13;border-color:#d4af7c3d}
 .language-code{flex:0 0 24px;color:#d9bc90;font:600 11px/1.5 system-ui,sans-serif}
-.language-name{flex:1;white-space:nowrap}.language-option .new-tag{flex:0 0 auto;font-size:8px;padding:2px 3px}
+.language-name{flex:1;white-space:nowrap}
 .language-check{flex:0 0 15px;width:15px;height:15px;stroke-width:1.8;visibility:hidden}
 .language-option[aria-checked=true] .language-check{visibility:visible}
 .locale-note{font:12px/1.5 system-ui,sans-serif;text-align:center;color:#d0d7e2;background:#132134;padding:7px 18px;margin:0;border-bottom:1px solid #ffffff0b}
@@ -683,19 +704,16 @@ html:not([lang=zh-Hant]) .section-heading h2{line-height:1.3}html:not([lang=zh-H
 @media(max-width:420px){.scene-details figcaption{font-size:12px!important}.chapter-feature>img{width:110px}}
 @media(max-width:360px){.header .header-inner{padding:8px}.header .brand>svg{width:25px}.header .brand>span{font-size:18px}.header .brand small{font-size:8px}.header .brand{gap:5px;max-width:85px}}
 @media(prefers-reduced-motion:reduce){.language-trigger,.language-chevron,.language-option{transition:none!important}}
-html[lang=de] h1,html[lang=de] h2,html[lang=de] h3{hyphens:auto;overflow-wrap:anywhere}
 
 
 /* Original style block 01: unchanged. */
 
 /* Translation-length adjustments only. Chinese layout is unchanged. */
-html[lang="en"] .lesson-roadmap button>strong,
-html[lang="de"] .lesson-roadmap button>strong{white-space:normal;line-height:1.4;overflow-wrap:normal;hyphens:auto}
-html[lang="en"] .lesson-roadmap button,
-html[lang="de"] .lesson-roadmap button{min-width:0}
+html[lang="en"] .lesson-roadmap button>strong{white-space:normal;line-height:1.4;overflow-wrap:normal;hyphens:auto}
+html[lang="en"] .lesson-roadmap button{min-width:0}
 @media(max-width:360px){
- html[lang="en"] .header .brand,html[lang="de"] .header .brand{max-width:none}
- html[lang="en"] .header .brand small,html[lang="de"] .header .brand small{letter-spacing:.025em}
+ html[lang="en"] .header .brand{max-width:none}
+ html[lang="en"] .header .brand small small{letter-spacing:.025em}
 }
 
 
@@ -961,4 +979,124 @@ html[data-motion='off'] .eg-dialog,html[data-motion='off'] .eg-particle{animatio
 #eg-feature-dialog .eg-check-hint{font-size:13px;line-height:1.8;margin:14px 0 10px}
 #eg-feature-dialog .eg-check-scope{font-size:12px;line-height:1.8;color:#b7c1cd;margin:12px 0}
 #eg-feature-dialog .eg-share-check small{font-size:11px;color:#b7c1cd}
+
+/* Duel room sharing, QR code, difficulty selector, and quick-join invite banner. */
+.duel-difficulty-box{margin:18px 0 22px;padding:16px;border-radius:10px;background:#101b2b;border:1px solid #d4af7c3d}
+.duel-difficulty-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.duel-difficulty-title{font-size:14px;font-weight:600;color:#e7dfd0}
+.duel-difficulty-head .duel-scope-badge{margin:0;padding:4px 10px;font-size:12px;border-radius:999px;background:#19283d;border:1px solid #35465d;color:#d4bf9e}
+.duel-difficulty-head .duel-scope-badge.is-empty{color:#f1aaa6;border-color:#b37369}
+.duel-tier-pills{display:flex;flex-wrap:wrap;gap:8px}
+.duel-tier-pill{min-height:38px;padding:6px 12px;border-radius:999px;border:1px solid #415167;background:#162336;color:#cbd5e1;font-size:13px;font-weight:500;cursor:pointer;transition:background .16s,border-color .16s,color .16s}
+.duel-tier-pill:hover{border-color:#d4af7c99;color:#f7f4eb;background:#1e2f46}
+.duel-tier-pill.active{background:#d4af7c24;border-color:#d4af7c;color:#f3d8ad;font-weight:600}
+.duel-scope-custom-link{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:12px;padding-top:10px;border-top:1px solid #2b3a4f;font-size:13px;color:#b7c1cd}
+.duel-scope-custom-link .text-button{min-height:34px;padding:2px 0;font-size:13px;color:#eed4a6;text-decoration-color:#d4af7c88;white-space:nowrap}
+.duel-scope-custom-link .text-button:hover{color:#fff0d4}
+.battle-scope{transition:border-color .25s,box-shadow .25s}
+.battle-scope.is-focused-scope{border-color:#eed4a6;box-shadow:0 0 0 3px #d4af7c4d}
+.battle-scope .duel-tier-pills{margin:0 0 14px}
+
+.duel-room-tiers{margin:16px 0 8px;padding:14px 16px;border-radius:10px;background:#101b2b;border:1px solid #2f4056}
+.duel-room-tiers-label{display:block;font-size:12px;color:#d4bf9e;letter-spacing:.06em;margin-bottom:9px}
+
+.duel-invite-card{display:grid;grid-template-columns:minmax(0,1fr) 168px;gap:22px;align-items:center;margin:18px 0 22px;padding:24px;border-radius:12px;background:#101b2b;border:1px solid #d4af7c4d}
+.duel-invite-main{min-width:0}
+.duel-invite-main .subtle-label{color:#d4bf9e;font-size:12px;letter-spacing:.08em;margin-bottom:6px}
+.duel-invite-main .room-code{margin:0 0 20px;line-height:1.1;letter-spacing:.2em;color:#eed4a6;font-variant-numeric:tabular-nums}
+.duel-share-actions{display:flex;flex-wrap:wrap;gap:10px}
+.duel-share-actions .btn{min-height:46px;padding:9px 18px;font-size:14px;gap:8px;white-space:nowrap}
+.duel-share-actions .btn svg,.duel-modal-primary svg,.duel-qr-save svg{width:18px;height:18px}
+.duel-share-actions .btn.is-copied{background:#1f3d33;border-color:#8bcaa9;color:#b8ebd0}
+.duel-invite-qr-col{display:flex;justify-content:center}
+.duel-qr-preview{display:flex;flex-direction:column;align-items:center;gap:9px;padding:0;background:none;border:0;color:#d4bf9e;cursor:pointer;border-radius:12px}
+.duel-qr-preview:hover .duel-qr-thumb{border-color:#eed4a6;box-shadow:0 10px 26px rgba(0,0,0,.4)}
+.duel-qr-thumb{display:flex;align-items:center;justify-content:center;width:148px;height:148px;padding:10px;border-radius:12px;background:#ffffff;border:2px solid #d4af7c55;box-shadow:0 8px 22px rgba(0,0,0,.28);overflow:hidden;color:#101c2b;font-size:12px;text-align:center;line-height:1.5}
+.duel-qr-caption{font-size:12px;color:#d4bf9e;line-height:1.4}
+
+.duel-invite-banner{margin:0 0 26px;padding:24px 26px;border-radius:12px;background:linear-gradient(120deg,#1b2c43,#111d2e);border:1px solid #d4af7c80;box-shadow:0 14px 36px rgba(2,6,16,.38)}
+.duel-invite-banner-head{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-bottom:18px}
+.duel-invite-banner-mark{width:50px;height:50px;border-radius:12px;border:1px solid #d4af7c70;background:#d4af7c14;color:#eed4a6;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.duel-invite-banner-mark svg{width:24px;height:24px}
+.duel-invite-banner-head>div:nth-child(2){min-width:0;flex:1}
+.duel-invite-banner-head .subtle-label{color:#d4af7c;font-size:12px;margin-bottom:4px;letter-spacing:.08em}
+.duel-invite-banner-head h2{font-size:24px;color:#f7f4eb;margin:0 0 4px}
+.duel-invite-banner-head p{font-size:14px;color:#c0c9d5;margin:0}
+.duel-invite-banner-code{font-family:Georgia,serif;font-size:38px;letter-spacing:.18em;color:#eed4a6;background:#0d1726;border:1px solid #d4af7c55;border-radius:10px;padding:8px 18px;font-variant-numeric:tabular-nums;line-height:1.1}
+.duel-invite-banner-controls{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.duel-invite-banner-controls input{flex:1 1 180px;max-width:240px;background:#0d1826;border:1px solid #4a5a70;color:#f7f4eb;min-height:48px}
+.duel-invite-banner-controls .btn{min-height:48px;white-space:nowrap}
+.duel-invite-banner-controls .text-button{color:#b7c1cd;text-decoration:none;font-size:14px;padding:8px 10px}
+.duel-invite-banner-controls .text-button:hover{color:#eed4a6}
+
+.compact-dialog.duel-qr-dialog{width:min(420px,calc(100vw - 28px));text-align:center}
+.compact-dialog.duel-qr-dialog h2{font-size:24px;padding-right:20px;margin:0 0 10px}
+.duel-qr-dialog #duel-qr-title:focus{outline:none}
+.duel-qr-stage{width:min(256px,68vw);aspect-ratio:1;margin:16px auto 14px;padding:14px;border-radius:16px;background:#ffffff;box-shadow:0 12px 32px rgba(0,0,0,.38);display:flex;align-items:center;justify-content:center;overflow:hidden;color:#101c2b;font-size:13px;line-height:1.6}
+.duel-qr-stage svg,.duel-qr-thumb svg{display:block;width:100%;height:auto;max-width:100%;max-height:100%;stroke:none!important;stroke-width:0!important}
+.duel-qr-stage svg rect,.duel-qr-stage svg path,.duel-qr-thumb svg rect,.duel-qr-thumb svg path{stroke:none!important;stroke-width:0!important}
+.duel-qr-badge{display:inline-flex;align-items:center;justify-content:center;padding:6px 16px;border-radius:999px;background:#d4af7c1c;border:1px solid #d4af7c66;color:#eed4a6;font:700 15px/1.2 var(--sans);letter-spacing:.12em;font-variant-numeric:tabular-nums}
+.duel-qr-hint{font-size:14px;line-height:1.75;color:#b7c1cd;margin:12px auto 18px;max-width:34ch}
+.compact-dialog .btn.duel-modal-primary{width:100%;gap:8px;margin-bottom:10px}
+.compact-dialog .btn.duel-qr-save{width:100%;min-height:44px;gap:8px}
+.duel-manual-copy{margin-top:14px;text-align:left}
+.duel-manual-copy[hidden]{display:none}
+.duel-manual-copy textarea{display:block;width:100%;background:#0b1625;color:#edf2f7;border:1px solid #536278;border-radius:8px;font:13px/1.6 var(--sans);padding:10px 12px;resize:vertical;box-sizing:border-box}
+
+@media(max-width:640px){
+ .duel-invite-card{grid-template-columns:1fr;padding:20px 18px;gap:18px;text-align:center}
+ .duel-invite-qr-col{order:-1}
+ .duel-qr-thumb{width:164px;height:164px}
+ .duel-invite-main .room-code{font-size:48px;margin-bottom:16px}
+ .duel-share-actions{display:grid;grid-template-columns:1fr 1fr}
+ .duel-share-actions .btn{justify-content:center;padding:9px 10px;font-size:13px}
+ .duel-invite-banner{padding:20px 18px}
+ .duel-invite-banner-code{font-size:30px;padding:6px 14px}
+ .duel-invite-banner-controls{flex-direction:column;align-items:stretch}
+ .duel-invite-banner-controls input{max-width:none;flex:auto}
+}
+
+/* Lesson prev/next footer pager and mobile sticky quick-action bar. */
+.lesson-pager{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:28px;padding-top:22px;border-top:1px solid var(--line)}
+.lesson-pager-btn{display:flex;align-items:center;gap:12px;padding:14px 16px;border:1px solid #415167;border-radius:10px;background:#162336;color:#f3eee3;text-align:left;min-height:66px;transition:border-color .16s,background .16s}
+.lesson-pager-btn:hover{border-color:#d4af7c;background:#1e2f46}
+.lesson-pager-btn.is-next{justify-content:space-between;text-align:right}
+.lesson-pager-btn.is-next>span{margin-left:auto}
+.lesson-pager-btn.is-locked{opacity:.72}
+.lesson-pager-btn span{display:grid;gap:2px;min-width:0}
+.lesson-pager-btn small{font-size:11px;color:#b7c4d3}
+.lesson-pager-btn strong{font-size:14px;font-weight:600;line-height:1.4;overflow-wrap:anywhere}
+.lesson-pager-btn svg{width:18px;height:18px;color:#d4af7c;flex-shrink:0}
+.lesson-pager-empty{display:block}
+.lesson-mobile-bar{display:none}
+@media(max-width:560px){.lesson-pager{grid-template-columns:1fr}.lesson-pager-empty{display:none}}
+@media(max-width:900px){
+ main[data-screen="lesson"]{padding-bottom:106px}
+ .lesson-mobile-bar{display:grid;grid-template-columns:auto 1fr auto;gap:8px;align-items:center;position:fixed;left:0;right:0;bottom:0;z-index:25;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:rgba(16,28,43,.96);border-top:1px solid #d4af7c4d;box-shadow:0 -10px 28px rgba(4,10,18,.35);backdrop-filter:blur(10px)}
+ .lesson-mobile-step{display:inline-flex;align-items:center;justify-content:center;gap:4px;min-height:44px;padding:8px 11px;border-radius:8px;border:1px solid #415167;background:#162336;color:#e7dfd0;font-size:13px;white-space:nowrap}
+ .lesson-mobile-step svg{width:16px;height:16px;color:#d4af7c}
+ .lesson-mobile-step.is-locked{opacity:.68}
+ .lesson-mobile-cta{min-height:44px;padding:8px 12px;font-size:13px;white-space:nowrap;justify-content:center;background:linear-gradient(120deg,#edd1a2,#c49c68);border-color:#d4af7c;color:#101c2b}
+ .lesson-mobile-cta svg{width:16px;height:16px}
+}
+.notation-block[data-kind="keySignature"] .notation-svg{max-width:460px}
+
+/* Mistake notebook chapter filter, weak-chapter summary strip, and 2-streak mastery badge. */
+.review-toolbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 26px;padding:16px 18px;border:1px solid #35465d;border-radius:10px;background:#122032}
+.review-toolbar select{min-width:190px;max-width:100%;background:#0c1726;color:#f3eee3;border-color:#4b5d74;font-size:14px}
+.review-weak-strip{display:flex;align-items:center;gap:8px;flex-wrap:wrap;flex:1;min-width:0}
+.review-weak-label{font-size:12px;color:#b7c4d3;white-space:nowrap}
+.review-weak-chip{min-height:36px;padding:5px 11px;border-radius:999px;border:1px solid #485b74;background:#19283d;color:#dce5ef;font-size:12px;font-weight:500;cursor:pointer;transition:border-color .16s,background .16s,color .16s}
+.review-weak-chip:hover{border-color:#d4af7c99;color:#fff7e8}
+.review-weak-chip.active{background:#d4af7c26;border-color:#d4af7c;color:#f4d8ab;font-weight:600}
+.review-reset-filter{min-height:34px;padding:2px 4px;font-size:12px;color:#d4bf9e}
+.review-mastery{margin-left:auto;padding:2px 9px;border-radius:999px;border:1px solid #c9bfb0;background:#ebe4d8;color:#475569;font-size:11px;font-weight:600;white-space:nowrap}
+.review-mastery.is-half{border-color:#b9955e;background:#f3e4c6;color:#6e4e18}
+.review-streak-note{margin-top:8px!important;font-size:13px!important;font-weight:600;color:#276052}
+@media(max-width:600px){
+ .review-toolbar{padding:14px;gap:10px}
+ .review-toolbar select{width:100%}
+ .review-mastery{margin-left:0}
+}
+
 

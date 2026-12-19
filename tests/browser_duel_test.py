@@ -47,7 +47,7 @@ with sync_playwright() as w:
   if i==1:
    stamp=p.evaluate('JSON.stringify({qid:ArcoDuel.getRoom().round.qid,order:ArcoDuel.getRoom().round.order,roundId:ArcoDuel.getRoom().round.roundId,scores:ArcoDuel.getRoom().scores})')
    remaining=int(p.locator('#duel-seconds').inner_text())
-   p.locator('.header-tools [data-language-toggle]').click();p.locator('.header-tools [data-locale="de"]').click();p.wait_for_timeout(100)
+   p.locator('.header-tools [data-language-toggle]').click();p.locator('.header-tools [data-locale="en"]').click();p.wait_for_timeout(100)
    assert p.evaluate('JSON.stringify({qid:ArcoDuel.getRoom().round.qid,order:ArcoDuel.getRoom().round.order,roundId:ArcoDuel.getRoom().round.roundId,scores:ArcoDuel.getRoom().scores})')==stamp
    assert int(p.locator('#duel-seconds').inner_text())<=remaining
    p.locator('.header-tools [data-language-toggle]').click();p.locator('.header-tools [data-locale="en"]').click()
@@ -74,7 +74,7 @@ with sync_playwright() as w:
  record('AI complete 10-round match: real 5s preview, 30s timeout, automatic 3s answer reveal, boss x3, deferred mistake review')
  p.locator('[data-action="duel-leave"]').first.click();p.wait_for_selector('#duel-mode')
  with p.expect_popup() as pop:p.evaluate("window.open('')")
- g=mount(pop.value);g.locator('.header-tools [data-language-toggle]').click();g.locator('.header-tools [data-locale="de"]').click();g.wait_for_timeout(100)
+ g=mount(pop.value);g.locator('.header-tools [data-language-toggle]').click();g.locator('.header-tools [data-locale="en"]').click();g.wait_for_timeout(100)
  for pg in [p,g]:pg.locator('#duel-mode').select_option('local')
  p.locator('[data-action="duel-create"]').click();wait(p,'waiting')
  code=p.evaluate('ArcoDuel.getRoom().code');g.locator('#duel-code').fill(code);g.locator('[data-action="duel-join"]').click();wait(g,'waiting')

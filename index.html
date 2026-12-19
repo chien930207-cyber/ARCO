@@ -102,8 +102,7 @@ window.ArcoSplash=(()=>{
  const DURATION=1000,FADE=200;
  const TEXT={
   'zh-TW':{subtitle:'\u6a02\u7406\u7df4\u7fd2\u5ba4',loading:'\u6b63\u5728\u6e96\u5099\u7df4\u7fd2\u5ba4\u2026',skip:'\u7565\u904e'},
-  en:{subtitle:'Music theory studio',loading:'Opening the studio\u2026',skip:'Skip'},
-  de:{subtitle:'Musiktheorie-Studio',loading:'Das Studio wird ge\u00f6ffnet\u2026',skip:'\u00dcberspringen'}
+  en:{subtitle:'Music theory studio',loading:'Opening the studio\u2026',skip:'Skip'}
  };
  let locale='zh-TW',motion=true;
  try{locale=window.ArcoStorage.getItem('arco.locale.v1')||locale;motion=JSON.parse(window.ArcoStorage.getItem('arco.visual.preferences.v1'))?.motion!==false;}catch(_){}

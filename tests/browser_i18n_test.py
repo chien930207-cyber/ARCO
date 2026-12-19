@@ -16,7 +16,7 @@ with sync_playwright() as w:
    s=hit['s'];found.setdefault(s,{'source':s,'where':[],'kind':hit['kind']})['where'].append(path)
  page.evaluate("ArcoI18n.select('en')");scan('welcome')
  page.evaluate("document.querySelectorAll('dialog[open]').forEach(d=>d.close());Object.assign(ARCO.getState(),{learningPath:'placement',placement:{start:100,at:1},onboardingSeen:true});ARCO.save();")
- for lang in ['en','de']:
+ for lang in ['en']:
   page.evaluate('(l)=>ArcoI18n.select(l)',lang)
   for route in ['home','courses','review','duel']+[f'lesson/{i}' for i in range(1,101)]:
    if route.startswith('lesson/') and int(route.split('/')[1])%10==0:

@@ -2,11 +2,11 @@
 // This worker owns only the ARCO scope. Learning progress is never stored or erased here.
 const ROOT = new URL(self.registration.scope);
 const PREFIX = 'arco-app:' + encodeURIComponent(ROOT.pathname) + ':';
-const CACHE = PREFIX + 'shell-c67eefc859e0';
+const CACHE = PREFIX + 'shell-3a8b13bc6fb7';
 const HOME = new URL('index.html', ROOT).href;
 const ASSETS = [
  'index.html', 'arco-styles-r4.css', 'arco-runtime-r4.js',
- 'data/curriculum.js', 'data/duel-bank.js',
+ 'data/curriculum.js', 'data/duel-bank.js', 'data/qr.js',
  'assets/art/piano.webp', 'assets/art/score.webp', 'assets/art/city.webp', 'assets/art/duel.webp',
  'site.webmanifest', 'favicon.ico',
  'icons/arco-gold-32-r3.png', 'icons/arco-gold-180-r3.png',
@@ -14,7 +14,7 @@ const ASSETS = [
  'icons/arco-gold-maskable-512-r3.png'
 ];
 const STATIC = new Set(ASSETS.filter(name => name !== 'index.html' && name !== 'site.webmanifest'));
-const RUNTIME_DATA = new Set(['data/locale-en.js', 'data/locale-de.js', 'data/legacy-questions.js']);
+const RUNTIME_DATA = new Set(['data/locale-en.js', 'data/legacy-questions.js']);
 const MIME = name => name.endsWith('.css') ? /text\/css/i : name.endsWith('.js') ? /(?:java|ecma)script/i : name.endsWith('.png') ? /image\/png/i : name.endsWith('.webp') ? /image\/webp/i : null;
 const valid = (response, name) => response.ok && (!MIME(name) || MIME(name).test(response.headers.get('content-type') || ''));
 

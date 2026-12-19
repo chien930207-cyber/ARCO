@@ -11,7 +11,7 @@ shots=ROOT/'docs/logo';shots.mkdir(exist_ok=True)
 with sync_playwright() as pw:
  browser=pw.chromium.launch(executable_path='/usr/bin/chromium',headless=True,args=['--no-sandbox'])
  for prefix in ['', 'arco/']:
-  for width,lang in [(1440,'zh-TW'),(390,'en'),(320,'de')]:
+  for width,lang in [(1440,'zh-TW'),(390,'en'),(320,'en')]:
    context=browser.new_context(viewport={'width':width,'height':1000},device_scale_factor=1)
    page=context.new_page();errs=[]
    page.on('pageerror',lambda e:errs.append(str(e)))
@@ -50,7 +50,7 @@ with sync_playwright() as pw:
     assert page.locator('.lesson-cover-caption .brand-mark image').count()==1
    # Switching language must not mutate learned data or remove the installed icon links.
    before=page.evaluate('JSON.stringify(ARCO.getState())')
-   for l in ['zh-TW','en','de',lang]:page.evaluate('(l)=>ArcoI18n.select(l)',l)
+   for l in ['zh-TW','en',lang]:page.evaluate('(l)=>ArcoI18n.select(l)',l)
    assert before==page.evaluate('JSON.stringify(ARCO.getState())')
    assert page.locator('head link[rel="manifest"]').count()==1
    assert page.locator('head link[rel="apple-touch-icon"]').count()==1

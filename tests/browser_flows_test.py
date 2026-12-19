@@ -12,14 +12,14 @@ with sync_playwright() as w:
  def scan(path):
   p.evaluate('ArcoI18n.apply()')
   for s in p.evaluate(SCAN):found.setdefault(s,[]).append(path)
- for lang in ['en','de']:
+ for lang in ['en']:
   p.evaluate('(l)=>ArcoI18n.select(l)',lang)
   p.evaluate('document.querySelectorAll("dialog[open]").forEach(d=>d.close());ArcoPlacement.leaveRoute(true);Object.assign(ARCO.getState(),{placement:null,placementRecord:null,learningPath:null,best:{},wrong:{},attempts:[]});ArcoPlacement.start();')
   for i in range(15):
    scan(lang+':placement'+str(i))
    p.evaluate('(i)=>{const q=ArcoPlacement.current();ArcoPlacement.answer(i<6?q.correct:i===6?(q.correct+1)%4:-1);}',i)
    if i==4:
-    before=p.evaluate('JSON.stringify(ArcoPlacement.getRun())');p.evaluate('ArcoI18n.select("zh-TW");ArcoI18n.select("de");ArcoI18n.select("en")');assert p.evaluate('JSON.stringify(ArcoPlacement.getRun())')==before
+    before=p.evaluate('JSON.stringify(ArcoPlacement.getRun())');p.evaluate('ArcoI18n.select("zh-TW");ArcoI18n.select("en")');assert p.evaluate('JSON.stringify(ArcoPlacement.getRun())')==before
     p.evaluate('(l)=>ArcoI18n.select(l)',lang)
    p.evaluate('ArcoPlacement.next()')
   scan(lang+':placement-result');p.evaluate('ArcoPlacement.accept()');scan(lang+':placement-accepted')

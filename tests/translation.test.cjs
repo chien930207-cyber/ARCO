@@ -11,7 +11,6 @@ vm.createContext(sandbox);
 vm.runInContext(fs.readFileSync(path.join(root, 'data/curriculum.js'), 'utf8'), sandbox);
 vm.runInContext(fs.readFileSync(path.join(root, 'data/duel-bank.js'), 'utf8'), sandbox);
 vm.runInContext(fs.readFileSync(path.join(root, 'data/locale-en.js'), 'utf8'), sandbox);
-vm.runInContext(fs.readFileSync(path.join(root, 'data/locale-de.js'), 'utf8'), sandbox);
 
 const D = sandbox.ARCO_DATA;
 const B = sandbox.ARCO_DUEL_DATA;
@@ -42,7 +41,7 @@ const errors = [];
 const optionCollisions = [];
 const badPatterns = [];
 
-for (const lang of ['en', 'de']) {
+for (const lang of ['en']) {
   const t = make(PACKS, lang, new Set());
   for (const source of all) {
     const v = t(source);
