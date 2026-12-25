@@ -173,10 +173,25 @@ def main() -> int:
     markup_end = js.index('function mount(){', markup_start)
     assert 'class="new-tag"' not in js[markup_start:markup_end], 'Language menu must not show stale NEW tag'
     assert 'duel-scope-drawer' not in js, 'Duplicate duel scope drawer should be removed'
-    for required_js in ['duel-jump-scope', 'practice-piano', 'lesson-mobile-bar', 'lesson-pager', 'review-chapter-filter', 'review-weak-strip', 'review-mastery']:
+    for required_js in ['duel-shared-scope', 'practice-piano', 'is-two-octave', 'rhythm-grid-wrap', 'lesson-mobile-bar', 'lesson-pager', 'review-chapter-filter', 'review-weak-strip', 'review-mastery']:
         assert required_js in js, f'Missing upgraded token {required_js} in runtime'
-    for required_css in ['.duel-scope-custom-link', '.practice-piano', '.lesson-mobile-bar', '.lesson-pager', '.review-toolbar', '.review-weak-strip', '.review-mastery']:
+    for required_css in ['.duel-shared-scope', '.practice-piano', '.is-two-octave', '.rhythm-grid-wrap', '.lesson-mobile-bar', '.lesson-pager', '.review-toolbar', '.review-weak-strip', '.review-mastery']:
         assert required_css in css, f'Missing upgraded selector {required_css} in CSS'
+
+    # Phase 1 regression assertions
+    for q in questions:
+        assert all('0.5 個' not in o for o in q['options']), f'Nonsensical 0.5 distractor in {q["id"]}: {q["options"]}'
+    for bad_data in ['隻差', '0.666667', 'IV–I是？', 'V–vi是？']:
+        assert bad_data not in cur_raw, f'Bad data token {bad_data!r} in curriculum.js'
+        assert bad_data not in db_raw, f'Bad data token {bad_data!r} in duel-bank.js'
+    assert 'v2.3.3' not in js, 'Stale v2.3.3 string still present in runtime'
+    assert en_pack['direct'].get('1 個') == '1', f"Expected direct['1 個']=='1', got {en_pack['direct'].get('1 個')!r}"
+    for k, v in en_pack['direct'].items():
+        assert '、' not in v, f'Leaked CJK comma in EN direct: {k!r} -> {v!r}'
+    for k, v in en_pack['patterns'].items():
+        assert '、' not in v, f'Leaked CJK comma in EN pattern: {k!r} -> {v!r}'
+    for dead in ['第 10 題魔王 ×3', '得分 = 基分 × 速度 × 連對；魔王題再乘 3。', '全範圍 1–100 級 · 3,000 題隨機抽選 · 最後魔王題 ×3', '× 3 魔王', '魔王題 ×3']:
+        assert dead not in en_pack['direct'], f'Dead boss x3 key still present: {dead!r}'
 
     ui_new_keys = [
         '需要細選章節或特定級數？', '前往下方自訂題庫 ↓', '點選琴鍵或按鍵盤 A–K，聽見音與音的距離。',
@@ -184,12 +199,50 @@ def main() -> int:
         '已為第一級', '已為最後一級', '全部章節', '依章節篩選錯題', '最常出錯章節', '顯示全部',
         '篩選結果目前沒有錯題。', '連續答對 2 次即可移出錯題本，也可手動標記已弄懂。',
         '連續答對 2 次，已移出錯題本。', '連續答對 1 / 2 次，下次再答對即可移出錯題本。',
+        '一秒記法', '直接作答', '立即下一題', '立即查看結果', '復原', '重聽示範', '重新測驗（保留進度）',
     ]
     for k in ui_new_keys:
         v = en_pack['direct'].get(k, '')
         assert v.strip() and not CJK_RE.search(v), f'Missing/invalid English UI translation: {k!r} -> {v!r}'
 
-    print(f'PASS smoke_test: 100 levels, 4000 questions, {cur_visual_count} visual notation Qs, {len(cjk_strings)} CJK strings (en verified, de removed), WebP assets, duel QR/share, UX upgrades')
+    # Phase 2 & 3 invariants
+    from collections import Counter
+    from fractions import Fraction
+    ws_count = sum(1 for lvl in curriculum['levels'] if lvl.get('showWorkshop'))
+    assert ws_count >= 70, f'Expected >=70 active workshops, got {ws_count}'
+    quiz_audio_count = sum(1 for lvl in curriculum['levels'] for q in lvl['questions'] if q.get('audio'))
+    assert quiz_audio_count >= 35, f'Expected >=35 quiz questions with audio, got {quiz_audio_count}'
+    assert '♯♯' not in cur_raw and '♭♭' not in cur_raw, 'Stacked double accidental left in curriculum.js'
+    assert '♯♯' not in db_raw and '♭♭' not in db_raw, 'Stacked double accidental left in duel-bank.js'
+    for lvl in curriculum['levels'][70:]:
+        assert lvl['example']['prompt'] != lvl['questions'][0]['prompt'], f"L{lvl['id']} example still spoils Q1"
+    for lvl in curriculum['levels'][35:70]:
+        assert lvl.get('quickRule'), f"L{lvl['id']} missing quickRule"
+    for lid in list(range(1, 4)) + list(range(9, 36)):
+        assert curriculum['levels'][lid - 1].get('teaching'), f'L{lid} missing teaching[] headings'
+    assert 'A♭7' in curriculum['levels'][91]['workshop']['prompt'], 'L92 workshop should use A♭7'
+
+    note_re = re.compile(r'^[A-G][♯♭𝄪𝄫#b]*$')
+    unit_re = re.compile(r'^(\d+(?:/\d+|\.\d+)?)(\s*(?:秒|拍|BPM|Hz|%))?$')
+    for q in duel['questions']:
+        if q.get('origin') != 'extension':
+            continue
+        opts = q['options']
+        if all(note_re.fullmatch(o.strip()) for o in opts):
+            cnt = Counter(o.strip()[0] for o in opts)
+            assert max(cnt.values()) <= 2, f'3-same-letter giveaway in {q["id"]}: {opts}'
+        if all(unit_re.fullmatch(o.strip()) for o in opts):
+            vals = [Fraction(unit_re.fullmatch(o.strip()).group(1)) for o in opts]
+            ans = vals[q['correct']]
+            assert not (ans > 0 and ans / 2 in vals and ans * 2 in vals), f'0.5x/2x giveaway in {q["id"]}: {opts}'
+        if q['level'] == 97 and all(re.fullmatch(r'\d+(?:/\d+|\.\d+)?\s*BPM', o.strip()) for o in opts):
+            vals = [Fraction(o.strip().split()[0]) for o in opts]
+            ans = vals[q['correct']]
+            assert all(v == ans or abs(v - ans) > 1 for v in vals), f'+-1 BPM giveaway in {q["id"]}: {opts}'
+    for marker in ['/* Original script block 15 . */', '/* Original script block 16 . */', ' const CJK=', ' function localizeNode']:
+        assert marker in js, f'Missing CI slice marker: {marker}'
+
+    print(f'PASS smoke_test: 100 levels, {ws_count} workshops, {quiz_audio_count} audio Qs, 4000 questions, {cur_visual_count} visual notation Qs, {len(cjk_strings)} CJK strings (en verified, de removed), WebP assets, duel QR/share, UX upgrades')
     return 0
 
 

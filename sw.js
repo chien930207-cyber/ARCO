@@ -2,7 +2,7 @@
 // This worker owns only the ARCO scope. Learning progress is never stored or erased here.
 const ROOT = new URL(self.registration.scope);
 const PREFIX = 'arco-app:' + encodeURIComponent(ROOT.pathname) + ':';
-const CACHE = PREFIX + 'shell-3a8b13bc6fb7';
+const CACHE = PREFIX + 'shell-4ad560ae22cc';
 const HOME = new URL('index.html', ROOT).href;
 const ASSETS = [
  'index.html', 'arco-styles-r4.css', 'arco-runtime-r4.js',
