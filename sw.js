@@ -2,7 +2,7 @@
 // This worker owns only the ARCO scope. Learning progress is never stored or erased here.
 const ROOT = new URL(self.registration.scope);
 const PREFIX = 'arco-app:' + encodeURIComponent(ROOT.pathname) + ':';
-const CACHE = PREFIX + 'shell-4ad560ae22cc';
+const CACHE = PREFIX + 'shell-fe7cda19914b';
 const HOME = new URL('index.html', ROOT).href;
 const ASSETS = [
  'index.html', 'arco-styles-r4.css', 'arco-runtime-r4.js',
@@ -29,12 +29,12 @@ self.addEventListener('install', event => {
     if (!valid(response, name)) throw new Error('ARCO asset unavailable: ' + name);
     await cache.put(new URL(name, ROOT).href, response);
    }
+   await self.skipWaiting();
   } catch (error) {
    await caches.delete(CACHE);
    throw error;
   }
  })());
- // No skipWaiting and no automatic reload: a quiz or duel must not be interrupted.
 });
 self.addEventListener('activate', event => {
  event.waitUntil((async () => {
@@ -71,6 +71,16 @@ self.addEventListener('fetch', event => {
  if ((STATIC.has(name) || RUNTIME_DATA.has(name)) && !url.search) {
   event.respondWith((async () => {
    const cache = await caches.open(CACHE);
+   if (name.endsWith('.css') || name.endsWith('.js')) {
+    try {
+     const response = await fetch(request, {cache: 'no-cache'});
+     if (valid(response, name)) {
+      try { await cache.put(url.href, response.clone()); } catch (_) {}
+      return response;
+     }
+    } catch (_) {}
+    return (await cache.match(url.href)) || fetch(request);
+   }
    const cached = await cache.match(url.href);
    if (cached) return cached;
    const response = await fetch(request);

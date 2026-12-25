@@ -145,6 +145,8 @@ def main() -> int:
         assert forbidden not in js, f'Removed duel UI token still present in runtime: {forbidden}'
     assert '.duel-qr-stage' in css and '.duel-invite-banner' in css and '.duel-difficulty-box' in css
     assert "'data/qr.js'" in sw
+    assert 'skipWaiting' in sw, 'sw.js must call skipWaiting so returning tabs receive updates'
+    assert 'controllerchange' in js, 'runtime must reload idle tabs on SW controllerchange'
 
     # Verify latest 7-item optimization batch invariants
     cur_raw = (ROOT / 'data' / 'curriculum.js').read_text(encoding='utf-8')

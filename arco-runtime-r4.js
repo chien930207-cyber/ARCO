@@ -2565,6 +2565,9 @@ window.ArcoInstall=(()=>{
    const res=await fetch(manifest,{cache:'no-cache'});if(!res.ok)throw Error('manifest');const info=await res.json();
    if(info.arco_test_build)throw Error('A production manifest is required');
    if(new URL(info.id||info.start_url,manifest).href!==root.href||new URL(info.scope,manifest).href!==root.href)throw Error('wrong deployment');
+   const hadController=Boolean(navigator.serviceWorker.controller);
+   let swReloaded=false;
+   navigator.serviceWorker.addEventListener('controllerchange',()=>{if(hadController&&!swReloaded&&!activeWork()){swReloaded=true;location.reload();}});
    const r=await navigator.serviceWorker.register(new URL('./sw.js',document.baseURI),{scope:'./',updateViaCache:'none'});swStatus='registered';
    r.update().catch(()=>{});
    if(r.installing)r.installing.addEventListener('statechange',signal);
