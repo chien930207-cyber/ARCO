@@ -1,0 +1,391 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>ARCO｜已搬家至新網址 arco-tw.pages.dev</title>
+  <meta name="description" content="ARCO 樂理練習室已搬家至 arco-tw.pages.dev，可一鍵帶著學習進度、錯題與設定前往新網址。">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="zh_TW">
+  <meta property="og:site_name" content="ARCO">
+  <meta property="og:title" content="ARCO｜樂理學習平台">
+  <meta property="og:description" content="100 級循序漸進的課程，搭配圖解與闖關練習，帶你一步步享受樂理的世界。">
+  <meta property="og:url" content="https://arco-tw.pages.dev/">
+  <meta property="og:image" content="https://arco-tw.pages.dev/icons/arco-gold-512-r3.png">
+  <meta property="og:image:secure_url" content="https://arco-tw.pages.dev/icons/arco-gold-512-r3.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="512">
+  <meta property="og:image:height" content="512">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="ARCO｜樂理學習平台">
+  <meta name="twitter:description" content="100 級循序漸進的課程，搭配圖解與闖關練習，帶你一步步享受樂理的世界。">
+  <meta name="twitter:image" content="https://arco-tw.pages.dev/icons/arco-gold-512-r3.png">
+  <link rel="canonical" href="https://arco-tw.pages.dev/">
+  <meta name="theme-color" content="#0B1020">
+  <style>
+    :root{color-scheme:dark}
+    *{box-sizing:border-box}
+    body{margin:0;min-height:100dvh;display:grid;place-items:center;padding:20px;background:radial-gradient(circle at 20% 10%,#1a2b42 0%,#0b1020 68%);color:#f7f4eb;font-family:'Noto Sans TC','PingFang TC','Microsoft JhengHei',system-ui,sans-serif}
+    .card{width:min(460px,100%);background:rgba(18,30,45,.95);border:1px solid #736047;border-radius:22px;padding:30px 24px;text-align:center;box-shadow:0 24px 70px rgba(0,0,0,.55)}
+    .badge{display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:999px;background:rgba(212,175,124,.14);border:1px solid #d4af7c70;color:#eed4a6;font-size:12px;font-weight:700;margin-bottom:14px}
+    .logo{font-family:Georgia,serif;font-size:32px;font-weight:400;letter-spacing:.14em;color:#f0d5a9;margin:0 0 8px}
+    h1{font-family:Georgia,'Noto Serif TC',serif;font-size:22px;font-weight:700;margin:0 0 10px;line-height:1.45;color:#fcf5e5}
+    p{font-size:14px;line-height:1.75;color:#c7d1dc;margin:0 0 14px}
+    .dest{display:inline-block;padding:2px 9px;border-radius:7px;background:#0b1524;border:1px solid #485b74;color:#eed4a6;font-family:ui-monospace,Consolas,monospace;font-size:13px;font-weight:700}
+    .summary{margin:14px 0 16px;padding:14px 16px;border-radius:12px;background:#0b1524;border:1px solid #35465d;text-align:left;font-size:13px;line-height:1.75;color:#e5ebf2}
+    .summary strong{color:#eed4a6}
+    .summary .muted{color:#9fb0c2;font-size:12px;margin-top:4px;display:block}
+    .steps{margin:10px 0 0;padding-left:20px;color:#cbd5e1;font-size:13px;line-height:1.75}
+    .steps li{margin-bottom:4px}
+    .steps strong{color:#f8fafc}
+    .actions{display:flex;flex-direction:column;gap:10px;margin-top:16px}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:46px;padding:11px 16px;border-radius:12px;border:1px solid #4c5e74;background:#1a2b40;color:#f7f4eb;font-size:14px;font-weight:600;cursor:pointer;text-decoration:none;transition:transform .12s,border-color .15s,opacity .15s}
+    .btn:hover{border-color:#d4af7c;background:#233750}
+    .btn:active{transform:scale(.98)}
+    .btn:disabled{opacity:.55;cursor:not-allowed}
+    .btn.primary{background:linear-gradient(120deg,#edd1a2,#c49c68);border-color:#d4af7c;color:#101c2b;font-size:15px;font-weight:700}
+    .btn.primary:hover{background:#f1dab2}
+    .btn.ghost{background:transparent;border-color:transparent;color:#9fb0c2;font-size:13px;min-height:40px}
+    .btn.ghost:hover{color:#eed4a6;background:transparent}
+    .status{margin:14px 0 0;padding:11px 12px;border-radius:10px;background:#16293d;border:1px solid #4f6d8c;color:#e5eef7;font-size:13px;line-height:1.6}
+    .status.ok{background:#123027;border-color:#5a9d86;color:#c9f0e2}
+    .status.warn{background:#3a2714;border-color:#c9944c;color:#f6dfba}
+    #manualCodeBox{width:100%;min-height:80px;margin-top:10px;padding:10px;border-radius:10px;border:1px solid #485b74;background:#0b1524;color:#f3eee3;font-family:ui-monospace,Consolas,monospace;font-size:11px;line-height:1.45;resize:vertical}
+    .spinner{width:30px;height:30px;margin:14px auto;border:3px solid #26374b;border-top-color:#d4af7c;border-radius:50%;animation:spin .8s linear infinite}
+    @keyframes spin{to{transform:rotate(360deg)}}
+    .note{margin-top:16px;font-size:12px;color:#8fa0b2;line-height:1.65}
+    [hidden]{display:none!important}
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div class="badge">新網址上線</div>
+    <div class="logo">ARCO</div>
+    <h1 id="headline">正在檢查本機學習紀錄…</h1>
+    <p id="subtext">我們已搬家至新網址 <span class="dest" id="destLabel">arco-tw.pages.dev</span>，所有課程、對戰與後續更新都在新網址持續運作。</p>
+    <div class="spinner" id="loader"></div>
+    <div class="summary" id="summaryBox" hidden></div>
+    <div class="actions" id="actions"></div>
+    <textarea id="manualCodeBox" readonly hidden aria-label="手動複製搬家代碼"></textarea>
+    <div class="status" id="statusBox" hidden></div>
+    <div class="note" id="footNote">舊網址上的本機資料不會被刪除，搬移過程只在你的瀏覽器中進行，不會上傳到任何伺服器。</div>
+  </main>
+
+  <script>
+  (function () {
+    'use strict';
+
+    const DEFAULT_TARGET = 'https://arco-tw.pages.dev';
+    const APP_ID = 'arco-migration';
+    const VERSION = 1;
+    const CODE_PREFIX = 'ARCO-MIGRATE-V1:';
+    const SKIP_KEYS = new Set(['arco.reset.epoch.v1', 'arco.engagement.daily.v1.lock']);
+    const PRIMARY_KEY = 'arco.learning.visual.v1';
+    const LEGACY_KEY = 'arco.learning.v1';
+
+    const params = new URLSearchParams(location.search);
+    const isLocal = location.hostname === '127.0.0.1' || location.hostname === 'localhost';
+    const isStandalone = (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true;
+    let targetOrigin = DEFAULT_TARGET;
+    if (isLocal && params.has('target')) {
+      try {
+        const candidate = new URL(params.get('target'));
+        if (candidate.protocol === 'http:' && (candidate.hostname === '127.0.0.1' || candidate.hostname === 'localhost')) {
+          targetOrigin = candidate.origin;
+        }
+      } catch (_) {}
+    }
+
+    const $ = id => document.getElementById(id);
+    const targetHost = new URL(targetOrigin).host;
+    $('destLabel').textContent = targetHost;
+
+    function buildTargetUrl(extraParams) {
+      const u = new URL('/', targetOrigin);
+      const room = params.get('room');
+      const mode = params.get('mode');
+      if (room) u.searchParams.set('room', room);
+      if (mode) u.searchParams.set('mode', mode);
+      if (extraParams) {
+        for (const [k, v] of Object.entries(extraParams)) u.searchParams.set(k, v);
+      }
+      if (location.hash && !/^#arco-migrate(?:-raw)?=/.test(location.hash)) {
+        u.hash = location.hash;
+      }
+      return u.href;
+    }
+
+    function ownsKey(k) {
+      if (typeof k !== 'string' || SKIP_KEYS.has(k)) return false;
+      return /^arco\.(?:learning\.|backup\.before\.|duel\.preferences\.|visual\.preferences\.|locale\.|tutorial\.|music\.|engagement\.)/.test(k);
+    }
+
+    function escapeHtml(s) {
+      return String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    }
+
+    function setStatus(text, kind) {
+      const box = $('statusBox');
+      if (!text) { box.hidden = true; return; }
+      box.hidden = false;
+      box.className = 'status' + (kind ? ' ' + kind : '');
+      box.textContent = text;
+    }
+
+    function cleanupOldServiceWorker() {
+      try {
+        if ('serviceWorker' in navigator) {
+          navigator.serviceWorker.getRegistrations()
+            .then(regs => Promise.all(regs.map(r => r.unregister())))
+            .catch(() => {});
+        }
+        if ('caches' in window) {
+          caches.keys()
+            .then(keys => Promise.all(keys.filter(k => /^arco(?:-app)?(?::|[-_]|$)/i.test(k)).map(k => caches.delete(k))))
+            .catch(() => {});
+        }
+      } catch (_) {}
+    }
+
+    function bytesToBase64Url(bytes) {
+      let bin = '';
+      for (let i = 0; i < bytes.length; i += 1) bin += String.fromCharCode(bytes[i]);
+      return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+    }
+
+    async function gzipJsonToBase64Url(obj) {
+      if (typeof CompressionStream !== 'function') return '';
+      const json = JSON.stringify(obj);
+      const cs = new CompressionStream('gzip');
+      const stream = new Blob([json]).stream().pipeThrough(cs);
+      const buf = new Uint8Array(await new Response(stream).arrayBuffer());
+      return bytesToBase64Url(buf);
+    }
+
+    async function collectPayload() {
+      const ls = {};
+      let keyCount = 0;
+      for (let i = 0; i < localStorage.length; i += 1) {
+        const k = localStorage.key(i);
+        if (!ownsKey(k)) continue;
+        const v = localStorage.getItem(k);
+        if (typeof v === 'string') {
+          ls[k] = v;
+          keyCount += 1;
+        }
+      }
+      let primary = null;
+      try { primary = JSON.parse(ls[PRIMARY_KEY] || ls[LEGACY_KEY] || 'null'); } catch (_) {}
+      const passedLevels = primary && primary.best ? Object.values(primary.best).filter(v => Number.isInteger(v) && v >= 8).length : 0;
+      const wrongCount = primary && primary.wrong ? Object.keys(primary.wrong).length : 0;
+      const duelWrongCount = primary && primary.duelWrong ? Object.keys(primary.duelWrong).length : 0;
+      const practicesCount = primary && primary.practices ? Object.values(primary.practices).filter(p => p && p.verified).length : 0;
+      const attemptsCount = primary && Array.isArray(primary.attempts) ? primary.attempts.length : 0;
+      const nickname = primary && typeof primary.name === 'string' ? primary.name : '';
+      const hasProgress = Boolean(
+        passedLevels > 0 || wrongCount > 0 || duelWrongCount > 0 ||
+        practicesCount > 0 || attemptsCount > 0 || (primary && primary.placement) ||
+        (primary && primary.learningPath) || nickname
+      );
+      const hasData = hasProgress || keyCount > 0;
+
+      const payload = {
+        app: APP_ID,
+        version: VERSION,
+        exportedAt: new Date().toISOString(),
+        sourceOrigin: location.origin,
+        localStorage: ls
+      };
+
+      const gzipEncoded = hasData ? await gzipJsonToBase64Url(payload).catch(() => '') : '';
+      const transferCode = gzipEncoded ? CODE_PREFIX + gzipEncoded : '';
+      return {
+        payload,
+        gzipEncoded,
+        transferCode,
+        stats: { hasData, hasProgress, passedLevels, wrongCount, duelWrongCount, practicesCount, nickname, keyCount }
+      };
+    }
+
+    function makeDownloadButton(payload) {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'btn';
+      btn.textContent = '下載完整紀錄檔（.json）';
+      btn.addEventListener('click', () => {
+        const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'ARCO-migration-' + new Date().toISOString().slice(0, 10) + '.json';
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        setStatus('已下載紀錄檔，到新網址點「設定 → 匯入舊網址紀錄」選擇該檔案即可。', 'ok');
+      });
+      return btn;
+    }
+
+    function makeCopyButton(transferCode, label, isPrimary) {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'btn' + (isPrimary ? ' primary' : '');
+      btn.textContent = label;
+      btn.addEventListener('click', async () => {
+        if (!transferCode) {
+          setStatus('此瀏覽器不支援產生壓縮搬家代碼，請改點「下載完整紀錄檔（.json）」。', 'warn');
+          return;
+        }
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(transferCode);
+            setStatus('✅ 已複製搬家代碼！請打開新網址，點「設定 → 匯入舊網址紀錄」貼上即可。', 'ok');
+            return;
+          }
+        } catch (_) {}
+        const box = $('manualCodeBox');
+        box.value = transferCode;
+        box.hidden = false;
+        box.focus();
+        box.select();
+        setStatus('請長按上方代碼全選複製，再到新網址貼上匯入。', 'warn');
+      });
+      return btn;
+    }
+
+    function renderNoData() {
+      $('loader').hidden = true;
+      const dest = buildTargetUrl();
+      $('headline').textContent = 'ARCO 已搬家至新網址';
+      $('subtext').innerHTML = '即將自動前往新網址 <span class="dest">' + escapeHtml(targetHost) + '</span>…';
+      const link = document.createElement('a');
+      link.className = 'btn primary';
+      link.href = dest;
+      link.textContent = '立即前往 ' + targetHost;
+      $('actions').replaceChildren(link);
+      setTimeout(() => { location.replace(dest); }, 1200);
+    }
+
+    function renderWithData(collected) {
+      $('loader').hidden = true;
+      const { payload, gzipEncoded, transferCode, stats } = collected;
+      const parts = [];
+      if (stats.passedLevels > 0) parts.push('已通過 ' + stats.passedLevels + ' 級');
+      if (stats.wrongCount > 0) parts.push(stats.wrongCount + ' 題課程錯題');
+      if (stats.duelWrongCount > 0) parts.push(stats.duelWrongCount + ' 題對戰錯題');
+      if (stats.practicesCount > 0) parts.push(stats.practicesCount + ' 個實作');
+
+      const summary = $('summaryBox');
+      summary.hidden = false;
+
+      const directLink = document.createElement('a');
+      directLink.className = 'btn ghost';
+      directLink.href = buildTargetUrl();
+
+      const downloadBtn = makeDownloadButton(payload);
+
+      if (isStandalone) {
+        $('headline').textContent = '把主畫面 App 進度搬到新網址';
+        $('subtext').textContent = 'iOS 主畫面 App 會隔離不同網址的視窗，照下面 3 步就能完整搬過去：';
+        summary.innerHTML =
+          '<div>偵測到本機舊紀錄：<strong>' + (parts.length ? escapeHtml(parts.join('・')) : '個人設定與偏好') + '</strong></div>' +
+          (stats.nickname ? '<span class="muted">玩家暱稱：' + escapeHtml(stats.nickname) + '</span>' : '') +
+          '<ol class="steps">' +
+            '<li>點下方「<strong>① 複製搬家代碼</strong>」（或下載 .json 檔）</li>' +
+            '<li>打開新的 <strong>' + escapeHtml(targetHost) + '</strong></li>' +
+            '<li>在新網站點「<strong>設定</strong>」→「<strong>進度備份</strong>」→「<strong>匯入舊網址紀錄</strong>」→ 貼上即可</li>' +
+          '</ol>';
+        const copyBtn = makeCopyButton(transferCode, '① 複製搬家代碼', true);
+        directLink.textContent = '前往新網址（建立新主畫面 App）';
+        $('actions').replaceChildren(copyBtn, downloadBtn, directLink);
+        return;
+      }
+
+      $('headline').textContent = 'ARCO 已搬家至新網址';
+      $('subtext').innerHTML = '偵測到你在舊網址有學習紀錄，點擊下方按鈕即可一鍵帶去 <span class="dest">' + escapeHtml(targetHost) + '</span>。';
+      summary.innerHTML =
+        '<div>偵測到本機舊紀錄：<strong>' + (parts.length ? escapeHtml(parts.join('・')) : '個人設定與偏好') + '</strong></div>' +
+        (stats.nickname ? '<span class="muted">玩家暱稱：' + escapeHtml(stats.nickname) + '</span>' : '');
+
+      const migrateBtn = document.createElement('button');
+      migrateBtn.type = 'button';
+      migrateBtn.id = 'migrateBtn';
+      migrateBtn.className = 'btn primary';
+      migrateBtn.textContent = '一鍵帶著學習紀錄前往新網址';
+
+      const copyBtn = makeCopyButton(transferCode, '複製搬家代碼（搬進 iPhone 主畫面 App）', false);
+      directLink.textContent = '不搬移紀錄，直接前往新網址';
+
+      let popup = null;
+      let handshakeDone = false;
+      let payloadSent = false;
+
+      window.addEventListener('message', event => {
+        if (event.origin !== targetOrigin) return;
+        const data = event.data;
+        if (!data || typeof data !== 'object') return;
+        if (data.type === 'arco-migrate-ready' && !payloadSent && popup && !popup.closed) {
+          payloadSent = true;
+          setStatus('正在傳送學習紀錄到新網址…', '');
+          try {
+            popup.postMessage({ type: 'arco-migrate-payload', payload }, targetOrigin);
+          } catch (_) {
+            payloadSent = false;
+          }
+        } else if (data.type === 'arco-migrate-ack' && !handshakeDone) {
+          handshakeDone = true;
+          if (data.ok) {
+            migrateBtn.textContent = '已搬移完成，開啟新網址';
+            migrateBtn.disabled = false;
+            setStatus('✅ 紀錄已成功搬移至新網址！舊網址的資料仍保留在本機備份。', 'ok');
+          } else {
+            migrateBtn.disabled = false;
+            setStatus('搬移時發生問題，建議改用「複製搬家代碼」或「下載完整紀錄檔（.json）」，再到新網址匯入。', 'warn');
+          }
+        }
+      });
+
+      migrateBtn.addEventListener('click', () => {
+        if (handshakeDone) {
+          location.href = buildTargetUrl();
+          return;
+        }
+        payloadSent = false;
+        const url = buildTargetUrl({ migrate: '1' });
+        popup = window.open(url, 'arco_migrate');
+        if (!popup) {
+          if (gzipEncoded && gzipEncoded.length <= 32000) {
+            setStatus('瀏覽器擋住了新視窗，正在改用壓縮網址自動搬移…', 'warn');
+            location.href = buildTargetUrl() + '#arco-migrate=' + gzipEncoded;
+          } else {
+            setStatus('瀏覽器擋住了新視窗，請改點「複製搬家代碼」或「下載完整紀錄檔（.json）」，再到新網址匯入。', 'warn');
+            directLink.href = buildTargetUrl({ migrate: 'file' });
+            directLink.textContent = '前往新網址並匯入紀錄';
+          }
+          return;
+        }
+        migrateBtn.disabled = true;
+        setStatus('已開啟新網址視窗，等待接收學習紀錄…', '');
+        setTimeout(() => {
+          if (!handshakeDone) {
+            migrateBtn.disabled = false;
+            setStatus('如果新視窗沒有自動完成，請改用「複製搬家代碼」或「下載完整紀錄檔（.json）」，再到新網址匯入。', 'warn');
+          }
+        }, 12000);
+      });
+
+      $('actions').replaceChildren(migrateBtn, copyBtn, downloadBtn, directLink);
+    }
+
+    cleanupOldServiceWorker();
+    collectPayload().then(collected => {
+      if (collected.stats.hasData) renderWithData(collected);
+      else renderNoData();
+    }).catch(() => {
+      renderNoData();
+    });
+  })();
+  </script>
+</body>
+</html>
