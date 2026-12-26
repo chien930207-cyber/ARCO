@@ -86,6 +86,7 @@
     const params = new URLSearchParams(location.search);
     const isLocal = location.hostname === '127.0.0.1' || location.hostname === 'localhost';
     const isStandalone = (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true;
+    const isEmbedded = /FBAN|FBAV|Instagram|Line\/|MicroMessenger|; wv\)/i.test(navigator.userAgent);
     let targetOrigin = DEFAULT_TARGET;
     if (isLocal && params.has('target')) {
       try {
@@ -376,6 +377,9 @@
       });
 
       $('actions').replaceChildren(migrateBtn, copyBtn, downloadBtn, directLink);
+      if (isEmbedded) {
+        setStatus('偵測到你正在 LINE / IG 等內建瀏覽器開啟。若一鍵搬移失敗，建議點右上角「以 Safari / Chrome 開啟」，或直接點上方「複製搬家代碼」。', 'warn');
+      }
     }
 
     cleanupOldServiceWorker();
