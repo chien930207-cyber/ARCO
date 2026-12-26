@@ -145,8 +145,18 @@ def main() -> int:
         assert forbidden not in js, f'Removed duel UI token still present in runtime: {forbidden}'
     assert '.duel-qr-stage' in css and '.duel-invite-banner' in css and '.duel-difficulty-box' in css
     assert "'data/qr.js'" in sw
+    assert "'data/migrate.js'" in sw, 'sw.js must precache data/migrate.js'
     assert 'skipWaiting' in sw, 'sw.js must call skipWaiting so returning tabs receive updates'
     assert 'controllerchange' in js, 'runtime must reload idle tabs on SW controllerchange'
+    assert 'https://arco-tw.pages.dev/' in html, 'index.html must use arco-tw.pages.dev canonical/OG URLs'
+    assert 'https://chien930207-cyber.github.io/ARCO/' not in html, 'index.html must not contain legacy GitHub Pages URL'
+    build_py = (ROOT / 'build.py').read_text(encoding='utf-8')
+    assert 'https://chien930207-cyber.github.io/ARCO/' not in build_py, 'build.py must not contain legacy GitHub Pages URL'
+    assert (ROOT / '404.html').is_file(), '404.html fallback missing'
+    assert (ROOT / '_headers').is_file(), '_headers missing'
+    migrate_js = (ROOT / 'data' / 'migrate.js').read_text(encoding='utf-8')
+    assert 'root.ArcoMigrate' in migrate_js and 'arco-migration' in migrate_js
+    assert 'migrate-import' in js, 'Settings must expose migrate-import action'
 
     # Verify latest 7-item optimization batch invariants
     cur_raw = (ROOT / 'data' / 'curriculum.js').read_text(encoding='utf-8')

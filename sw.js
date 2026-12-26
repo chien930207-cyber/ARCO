@@ -2,11 +2,11 @@
 // This worker owns only the ARCO scope. Learning progress is never stored or erased here.
 const ROOT = new URL(self.registration.scope);
 const PREFIX = 'arco-app:' + encodeURIComponent(ROOT.pathname) + ':';
-const CACHE = PREFIX + 'shell-fe7cda19914b';
+const CACHE = PREFIX + 'shell-51f7b6ca1ab1';
 const HOME = new URL('index.html', ROOT).href;
 const ASSETS = [
  'index.html', 'arco-styles-r4.css', 'arco-runtime-r4.js',
- 'data/curriculum.js', 'data/duel-bank.js', 'data/qr.js',
+ 'data/curriculum.js', 'data/duel-bank.js', 'data/qr.js', 'data/migrate.js',
  'assets/art/piano.webp', 'assets/art/score.webp', 'assets/art/city.webp', 'assets/art/duel.webp',
  'site.webmanifest', 'favicon.ico',
  'icons/arco-gold-32-r3.png', 'icons/arco-gold-180-r3.png',

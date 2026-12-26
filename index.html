@@ -12,12 +12,12 @@
 <!-- Static homepage metadata. Reuse the installed 512px logo; no separate share page. -->
 <meta property="og:title" content="ARCO｜樂理學習平台">
 <meta property="og:type" content="website">
-<meta property="og:image" content="https://chien930207-cyber.github.io/ARCO/icons/arco-gold-512-r3.png">
+<meta property="og:image" content="https://arco-tw.pages.dev/icons/arco-gold-512-r3.png">
 <meta property="og:description" content="100 級循序漸進的課程，搭配圖解與闖關練習，帶你一步步享受樂理的世界。零基礎也能開始，一起來試試！">
-<meta property="og:url" content="https://chien930207-cyber.github.io/ARCO/">
+<meta property="og:url" content="https://arco-tw.pages.dev/">
 <meta property="og:site_name" content="ARCO">
 <meta property="og:locale" content="zh_TW">
-<meta property="og:image:secure_url" content="https://chien930207-cyber.github.io/ARCO/icons/arco-gold-512-r3.png">
+<meta property="og:image:secure_url" content="https://arco-tw.pages.dev/icons/arco-gold-512-r3.png">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="512">
 <meta property="og:image:height" content="512">
@@ -25,10 +25,10 @@
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="ARCO｜樂理學習平台">
 <meta name="twitter:description" content="100 級循序漸進的課程，搭配圖解與闖關練習，帶你一步步享受樂理的世界。零基礎也能開始，一起來試試！">
-<meta name="twitter:image" content="https://chien930207-cyber.github.io/ARCO/icons/arco-gold-512-r3.png">
+<meta name="twitter:image" content="https://arco-tw.pages.dev/icons/arco-gold-512-r3.png">
 <meta name="twitter:image:alt" content="ARCO 原始金色 A Logo，深藍底色">
-<link rel="canonical" href="https://chien930207-cyber.github.io/ARCO/">
-<link rel="image_src" href="https://chien930207-cyber.github.io/ARCO/icons/arco-gold-512-r3.png">
+<link rel="canonical" href="https://arco-tw.pages.dev/">
+<link rel="image_src" href="https://arco-tw.pages.dev/icons/arco-gold-512-r3.png">
 <meta name="arco-share-release" content="root-preview-r4-20261020">
 
 <script id="arco-storage">'use strict';
@@ -162,7 +162,8 @@ window.ArcoSplash=(()=>{
   }
  });
  reduced.addEventListener?.('change',e=>{if(e.matches)finish('motion');});
- if(dialog&&motion&&!reduced.matches&&!historyReturn&&!document.hidden){
+ const bypassMigrate=new URLSearchParams(location.search).has('migrate')||/^#arco-migrate(?:-raw)?=/.test(location.hash);
+ if(!bypassMigrate&&dialog&&motion&&!reduced.matches&&!historyReturn&&!document.hidden){
   sync();active=true;shown=true;returnFocus=document.activeElement;
   document.documentElement.setAttribute('data-arco-opening','true');
   try{dialog.showModal();dialog.tabIndex=-1;dialog.focus({preventScroll:true});}catch(_){dialog.setAttribute('open','');}
@@ -187,5 +188,6 @@ window.ArcoSplash=(()=>{
 <input id="import-file" type="file" accept="application/json,.json" hidden>
 
 <script defer src="./data/curriculum.js"></script>
+<script defer src="./data/migrate.js"></script>
 <script defer src="./arco-runtime-r4.js"></script>
 </body></html>
