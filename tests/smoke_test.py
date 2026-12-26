@@ -154,8 +154,16 @@ def main() -> int:
     assert 'https://chien930207-cyber.github.io/ARCO/' not in build_py, 'build.py must not contain legacy GitHub Pages URL'
     assert (ROOT / '404.html').is_file(), '404.html fallback missing'
     assert (ROOT / '_headers').is_file(), '_headers missing'
+    assert (ROOT / 'robots.txt').is_file(), 'robots.txt missing'
+    assert (ROOT / 'sitemap.xml').is_file(), 'sitemap.xml missing'
+    assert (ROOT / 'THIRD_PARTY_NOTICES.txt').is_file(), 'THIRD_PARTY_NOTICES.txt missing'
+    manifest = json.loads((ROOT / 'site.webmanifest').read_text(encoding='utf-8'))
+    assert manifest.get('launch_handler', {}).get('client_mode') == 'focus-existing', 'manifest launch_handler missing'
+    assert 'allow_google_signals: false' in js and 'allow_ad_personalization_signals: false' in js, 'GA4 privacy flags missing'
+    assert 'allow_google_signals:false' in html and 'allow_ad_personalization_signals:false' in html, 'head gtag privacy flags missing'
+    assert 'review-sort-filter' in js, 'Mistake notebook SRS sort selector missing'
     migrate_js = (ROOT / 'data' / 'migrate.js').read_text(encoding='utf-8')
-    assert 'root.ArcoMigrate' in migrate_js and 'arco-migration' in migrate_js
+    assert 'root.ArcoMigrate' in migrate_js and 'arco-migration' in migrate_js and 'Import legacy site data' in migrate_js
     assert 'migrate-import' in js, 'Settings must expose migrate-import action'
 
     # Verify latest 7-item optimization batch invariants

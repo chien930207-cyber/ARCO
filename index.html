@@ -56,7 +56,7 @@ window.ArcoStorage = Object.freeze({
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="arco-icon-release" content="gold-r3">
 <meta name="arco-music-release" content="2.6.2-recordings-default-on">
-<link rel="stylesheet" href="./arco-styles-r4.css">
+<link rel="stylesheet" href="./arco-styles-r4.css?v=arco-e26c51b26447">
 
 <meta name="arco-release" content="2.7.0-learning-audio">
 
@@ -70,6 +70,21 @@ window.addEventListener('appinstalled',()=>{window.ArcoInstallGate.prompt=null;w
 <meta name="arco-ui-release" content="2.9.1-production">
 <!-- Google Analytics 4 (GA4): ARCO Web Stream Measurement ID (overridable via GitHub Variable GA_MEASUREMENT_ID). -->
 <meta name="arco-ga-id" content="G-CKTCGPE9YJ">
+<script>
+(function(){
+  if(location.protocol!=='http:'&&location.protocol!=='https:')return;
+  var id=(document.querySelector('meta[name="arco-ga-id"]')?.content||'').trim();
+  if(!/^G-[A-Z0-9]{6,16}$/i.test(id))return;
+  window.dataLayer=window.dataLayer||[];
+  window.gtag=window.gtag||function(){window.dataLayer.push(arguments);};
+  window.gtag('js',new Date());
+  window.gtag('config',id,{send_page_view:false,anonymize_ip:true,allow_google_signals:false,allow_ad_personalization_signals:false});
+  var s=document.createElement('script');s.async=true;
+  s.src='https://www.googletagmanager.com/gtag/js?id='+encodeURIComponent(id);
+  s.onerror=function(){s.remove();};
+  document.head.appendChild(s);
+})();
+</script>
 <link rel="manifest" href="./site.webmanifest">
 
 </head>
@@ -187,7 +202,7 @@ window.ArcoSplash=(()=>{
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 <input id="import-file" type="file" accept="application/json,.json" hidden>
 
-<script defer src="./data/curriculum.js"></script>
-<script defer src="./data/migrate.js"></script>
-<script defer src="./arco-runtime-r4.js"></script>
+<script defer src="./data/curriculum.js?v=arco-e26c51b26447"></script>
+<script defer src="./data/migrate.js?v=arco-e26c51b26447"></script>
+<script defer src="./arco-runtime-r4.js?v=arco-e26c51b26447"></script>
 </body></html>

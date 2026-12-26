@@ -24,6 +24,9 @@ PUBLISH_FILES = [
     '.nojekyll',
     '404.html',
     '_headers',
+    'robots.txt',
+    'sitemap.xml',
+    'THIRD_PARTY_NOTICES.txt',
     'index.html',
     'arco-styles-r4.css',
     'arco-runtime-r4.js',
@@ -64,6 +67,8 @@ def compute_assets_hash(asset_paths: list[str]) -> str:
         data = p.read_bytes()
         if p.suffix.lower() in TEXT_EXTS or p.name == '.nojekyll':
             data = data.replace(b'\r\n', b'\n')
+        if rel == 'index.html':
+            data = re.sub(rb'\?v=arco-[0-9a-f]{12}', b'', data)
         h.update(rel.encode('utf-8'))
         h.update(b'\0')
         h.update(data)
@@ -77,7 +82,9 @@ def sync_or_check_sw(sync: bool) -> str:
     if not m_assets:
         raise ValueError('Cannot locate ASSETS array in sw.js')
     sw_assets = re.findall(r"'([^']+)'", m_assets.group(1))
-    digest = compute_assets_hash(sw_assets)
+    m_rt = re.search(r"const RUNTIME_DATA = new Set\(\[(.*?)\]\);", sw_text, re.S)
+    rt_assets = re.findall(r"'([^']+)'", m_rt.group(1)) if m_rt else []
+    digest = compute_assets_hash(sorted(set(sw_assets + rt_assets)))
     expected_cache = f"const CACHE = PREFIX + 'shell-{digest}';"
     m_cache = re.search(r"const CACHE = PREFIX \+ '[^']+';", sw_text)
     if not m_cache:
@@ -91,6 +98,21 @@ def sync_or_check_sw(sync: bool) -> str:
             raise ValueError(
                 f'sw.js cache key is stale ({m_cache.group(0)}); run `python build.py --sync-sw`.'
             )
+    # Sync or verify ?v=arco-<digest> cache-busting params on core CSS/JS in index.html
+    index_path = ROOT / 'index.html'
+    html = index_path.read_text(encoding='utf-8')
+    version_tag = f'arco-{digest}'
+    updated_html = re.sub(
+        r'((?:href|src)="\./(?:arco-styles-r4\.css|data/curriculum\.js|data/migrate\.js|arco-runtime-r4\.js))(?:\?v=[^"]*)?(")',
+        rf'\g<1>?v={version_tag}\g<2>',
+        html,
+    )
+    if updated_html != html:
+        if sync:
+            index_path.write_text(updated_html, encoding='utf-8')
+            print(f'Updated index.html asset versions to ?v={version_tag}')
+        else:
+            raise ValueError('index.html asset version query strings are stale; run `python build.py --sync-sw`.')
     return digest
 
 
@@ -184,6 +206,7 @@ def inject_ga_id(dest: Path, ga_id: str) -> None:
     )
     if count != 1:
         raise ValueError('Failed to inject GA4 measurement ID into dist/index.html')
+    updated = re.sub(r"G-CKTCGPE9YJ", ga_id, updated)
     index_path.write_text(updated, encoding='utf-8')
     print('Injected GA4 Measurement ID into dist/index.html:', ga_id)
 

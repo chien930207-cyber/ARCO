@@ -18,6 +18,106 @@
   const PRIMARY_KEY = 'arco.learning.visual.v1';
   const LEGACY_KEY = 'arco.learning.v1';
 
+  const STRINGS = {
+    'zh-TW': {
+      modalTitle: '匯入舊網址的學習紀錄',
+      modalDesc: '貼上在舊網址複製的「搬家代碼」，或選擇下載的 .json 紀錄檔；匯入會與現有進度安全合併，不會覆蓋較高成績。',
+      pasteBtn: '一鍵從剪貼簿貼上並匯入',
+      divider: '— 或手動貼上代碼／選擇檔案 —',
+      placeholder: '在此貼上 ARCO-MIGRATE-V1:... 搬家代碼',
+      codeLabel: '搬家代碼',
+      submitCode: '匯入貼上的代碼',
+      fileBtn: '選擇紀錄檔（.json）匯入',
+      cancelRoute: '先回到 ARCO 練習室',
+      cancel: '取消',
+      importingTitle: '正在匯入學習紀錄…',
+      importingMsg: '請稍候，正在安全合併至本機進度。',
+      failTitle: '匯入失敗',
+      failMsg: '請確認貼上的是完整的搬家代碼，或選擇 ARCO 匯出的 .json 檔案。',
+      emptyClip: '剪貼簿目前是空的，請先回舊網址點「複製搬家代碼」。',
+      manualPasteHint: '請長按上方輸入框點「貼上」，再按「匯入貼上的代碼」。',
+      emptyInput: '請先在輸入框貼上搬家代碼。',
+      fileErr: '無法讀取檔案：',
+      retry: '請重試',
+      recvTitle: '正在接收舊網址的學習紀錄…',
+      recvMsg: '請保持這個視窗開啟，完成後會自動回到練習室。',
+      fallbackTitle: '改用搬家代碼或紀錄檔匯入',
+      fallbackMsg: '沒有自動收到舊網址資料（iOS 主畫面 App 或隱私設定會隔離跨網域視窗）。請貼上搬家代碼或選擇 .json 檔案匯入。',
+      errTitle: '搬移紀錄時發生錯誤',
+      errMsg: '你可以改用搬家代碼或下載的 .json 檔案重新匯入，原本在舊網址的資料仍完整保留。',
+      hashTitle: '正在匯入搬家紀錄…',
+      hashMsg: '請稍候，正在安全合併至本機進度。',
+      hashFailTitle: '網址匯入失敗',
+      hashFailMsg: '請改用搬家代碼或下載的 .json 檔案匯入，舊網址的紀錄不會遺失。',
+      donePrefix: '✅ 已從舊網址成功匯入學習紀錄 ',
+      prefsFallback: '（含設定與偏好）',
+      passed: n => '已通過 ' + n + ' 級',
+      wrong: n => n + ' 題課程錯題',
+      duelWrong: n => n + ' 題對戰錯題',
+      practices: n => n + ' 個實作',
+      sep: '、',
+      openParen: '（',
+      closeParen: '）',
+      gotIt: '知道了',
+      invalidFmt: '無效的 ARCO 搬家紀錄格式',
+      noDecomp: '此瀏覽器不支援解壓縮搬家代碼，請改用 .json 檔案匯入',
+      emptyRaw: '請先貼上搬家代碼或選擇 .json 檔案'
+    },
+    en: {
+      modalTitle: 'Import legacy site data',
+      modalDesc: 'Paste the transfer code copied from the old site, or choose a downloaded .json file. Records are safely merged without overwriting higher scores.',
+      pasteBtn: 'Paste from clipboard & import',
+      divider: '— Or paste code manually / choose file —',
+      placeholder: 'Paste ARCO-MIGRATE-V1:... transfer code here',
+      codeLabel: 'Transfer code',
+      submitCode: 'Import pasted code',
+      fileBtn: 'Choose backup file (.json)',
+      cancelRoute: 'Return to ARCO studio',
+      cancel: 'Cancel',
+      importingTitle: 'Importing your progress…',
+      importingMsg: 'Please wait while your records are safely merged.',
+      failTitle: 'Import failed',
+      failMsg: 'Make sure you pasted the complete transfer code, or select an ARCO-exported .json file.',
+      emptyClip: 'Your clipboard is empty. Copy the transfer code on the old site first.',
+      manualPasteHint: 'Tap and hold the box above to paste, then click Import pasted code.',
+      emptyInput: 'Please paste a transfer code into the box first.',
+      fileErr: 'Could not read file: ',
+      retry: 'Please try again',
+      recvTitle: 'Receiving progress from old site…',
+      recvMsg: 'Keep this window open. You will return to the studio automatically when finished.',
+      fallbackTitle: 'Import via transfer code or file',
+      fallbackMsg: 'Could not receive data automatically (iOS Home Screen apps or privacy settings isolate cross-origin windows). Paste a transfer code or pick a .json file instead.',
+      errTitle: 'Error transferring records',
+      errMsg: 'Please retry using a transfer code or downloaded .json file. Your original data on the old site remains untouched.',
+      hashTitle: 'Importing transferred progress…',
+      hashMsg: 'Please wait while your records are safely merged.',
+      hashFailTitle: 'URL import failed',
+      hashFailMsg: 'Please use a transfer code or .json file instead. Your data on the old site is safe.',
+      donePrefix: '✅ Imported progress from the old site ',
+      prefsFallback: '(settings & preferences)',
+      passed: n => n + ' levels passed',
+      wrong: n => n + ' course mistakes',
+      duelWrong: n => n + ' duel mistakes',
+      practices: n => n + ' workshops',
+      sep: ', ',
+      openParen: '(',
+      closeParen: ')',
+      gotIt: 'Got it',
+      invalidFmt: 'Invalid ARCO migration payload format',
+      noDecomp: 'This browser cannot decompress transfer codes. Please import a .json file instead.',
+      emptyRaw: 'Please paste a transfer code or select a .json file first.'
+    }
+  };
+
+  function getLang() {
+    if (root.ArcoI18n?.locale === 'en') return 'en';
+    try {
+      if (root.localStorage.getItem('arco.locale.v1') === 'en') return 'en';
+    } catch (_) {}
+    return 'zh-TW';
+  }
+  function T(k) { return (STRINGS[getLang()] || STRINGS['zh-TW'])[k]; }
+
   function isLocalHost(hostname) {
     return hostname === '127.0.0.1' || hostname === 'localhost' || hostname === '[::1]';
   }
@@ -227,7 +327,7 @@
 
   async function importPayload(payload) {
     if (!validatePayload(payload)) {
-      throw new Error('無效的 ARCO 搬家紀錄格式');
+      throw new Error(T('invalidFmt'));
     }
     const storage = root.localStorage;
     const existingPrimary = safeParse(storage.getItem(PRIMARY_KEY)) || safeParse(storage.getItem(LEGACY_KEY)) || {};
@@ -271,7 +371,7 @@
   async function gunzipBase64UrlToJson(b64) {
     const bytes = base64UrlToBytes(b64);
     if (typeof root.DecompressionStream !== 'function') {
-      throw new Error('此瀏覽器不支援解壓縮搬家代碼，請改用 .json 檔案匯入');
+      throw new Error(T('noDecomp'));
     }
     const ds = new root.DecompressionStream('gzip');
     const stream = new Blob([bytes]).stream().pipeThrough(ds);
@@ -281,7 +381,7 @@
 
   async function decodeTransferText(rawText) {
     const text = String(rawText || '').trim();
-    if (!text) throw new Error('請先貼上搬家代碼或選擇 .json 檔案');
+    if (!text) throw new Error(T('emptyRaw'));
     if (text.toUpperCase().startsWith(CODE_PREFIX)) {
       const b64 = text.slice(CODE_PREFIX.length).trim();
       return gunzipBase64UrlToJson(b64);
@@ -384,9 +484,9 @@
     card.replaceChildren();
 
     const title = doc.createElement('h2');
-    title.textContent = options?.title || '匯入舊網址的學習紀錄';
+    title.textContent = options?.title || T('modalTitle');
     const desc = doc.createElement('p');
-    desc.textContent = options?.message || '貼上在舊網址複製的「搬家代碼」，或選擇下載的 .json 紀錄檔；匯入會與現有進度安全合併，不會覆蓋較高成績。';
+    desc.textContent = options?.message || T('modalDesc');
 
     const statusEl = doc.createElement('div');
     statusEl.id = 'arcoMigStatus';
@@ -403,23 +503,23 @@
     pasteBtn.type = 'button';
     pasteBtn.id = 'arcoMigPasteBtn';
     pasteBtn.className = 'arco-mig-btn primary';
-    pasteBtn.textContent = '一鍵從剪貼簿貼上並匯入';
+    pasteBtn.textContent = T('pasteBtn');
 
     const divLabel = doc.createElement('div');
     divLabel.className = 'arco-mig-divider';
-    divLabel.textContent = '— 或手動貼上代碼／選擇檔案 —';
+    divLabel.textContent = T('divider');
 
     const textarea = doc.createElement('textarea');
     textarea.id = 'arcoMigCodeInput';
     textarea.rows = 3;
-    textarea.placeholder = '在此貼上 ARCO-MIGRATE-V1:... 搬家代碼';
-    textarea.setAttribute('aria-label', '搬家代碼');
+    textarea.placeholder = T('placeholder');
+    textarea.setAttribute('aria-label', T('codeLabel'));
 
     const submitCodeBtn = doc.createElement('button');
     submitCodeBtn.type = 'button';
     submitCodeBtn.id = 'arcoMigCodeSubmit';
     submitCodeBtn.className = 'arco-mig-btn';
-    submitCodeBtn.textContent = '匯入貼上的代碼';
+    submitCodeBtn.textContent = T('submitCode');
 
     const fileInput = doc.createElement('input');
     fileInput.type = 'file';
@@ -430,22 +530,22 @@
     fileBtn.type = 'button';
     fileBtn.id = 'arcoMigFileBtn';
     fileBtn.className = 'arco-mig-btn';
-    fileBtn.textContent = '選擇紀錄檔（.json）匯入';
+    fileBtn.textContent = T('fileBtn');
 
     const cancelBtn = doc.createElement('button');
     cancelBtn.type = 'button';
     cancelBtn.className = 'arco-mig-btn ghost';
-    cancelBtn.textContent = isRouteMode ? '先回到 ARCO 練習室' : '取消';
+    cancelBtn.textContent = isRouteMode ? T('cancelRoute') : T('cancel');
 
     const runImport = async raw => {
       try {
-        showLoadingOverlay('正在匯入學習紀錄…', '請稍候，正在安全合併至本機進度。');
+        showLoadingOverlay(T('importingTitle'), T('importingMsg'));
         await importFromText(raw);
       } catch (err) {
         openImportModal({
           routeMode: isRouteMode,
-          title: '匯入失敗',
-          message: '請確認貼上的是完整的搬家代碼，或選擇 ARCO 匯出的 .json 檔案。'
+          title: T('failTitle'),
+          message: T('failMsg')
         });
         const s = doc.getElementById('arcoMigStatus');
         if (s && err?.message) {
@@ -463,19 +563,19 @@
             await runImport(text);
             return;
           }
-          setStatus('剪貼簿目前是空的，請先回舊網址點「複製搬家代碼」。');
+          setStatus(T('emptyClip'));
           return;
         } catch (_) {}
       }
       textarea.focus();
-      setStatus('請長按上方輸入框點「貼上」，再按「匯入貼上的代碼」。');
+      setStatus(T('manualPasteHint'));
     });
 
     submitCodeBtn.addEventListener('click', () => {
       const val = textarea.value.trim();
       if (!val) {
         textarea.focus();
-        setStatus('請先在輸入框貼上搬家代碼。');
+        setStatus(T('emptyInput'));
         return;
       }
       runImport(val);
@@ -493,7 +593,7 @@
         const text = await file.text();
         await runImport(text);
       } catch (err) {
-        setStatus('無法讀取檔案：' + (err?.message || '請重試'));
+        setStatus(T('fileErr') + (err?.message || T('retry')));
       }
     });
 
@@ -510,7 +610,7 @@
   }
 
   function startPostMessageReceiver() {
-    showLoadingOverlay('正在接收舊網址的學習紀錄…', '請保持這個視窗開啟，完成後會自動回到練習室。');
+    showLoadingOverlay(T('recvTitle'), T('recvMsg'));
     let finished = false;
     let attempts = 0;
     const targetOpenerOrigin = isLocalHost(root.location.hostname) ? '*' : PROD_SOURCE_ORIGIN;
@@ -532,8 +632,8 @@
         root.clearInterval(timer);
         openImportModal({
           routeMode: true,
-          title: '改用搬家代碼或紀錄檔匯入',
-          message: '沒有自動收到舊網址資料（iOS 主畫面 App 或隱私設定會隔離跨網域視窗）。請貼上搬家代碼或選擇 .json 檔案匯入。'
+          title: T('fallbackTitle'),
+          message: T('fallbackMsg')
         });
         return;
       }
@@ -559,8 +659,8 @@
         } catch (_) {}
         openImportModal({
           routeMode: true,
-          title: '搬移紀錄時發生錯誤',
-          message: '你可以改用搬家代碼或下載的 .json 檔案重新匯入，原本在舊網址的資料仍完整保留。'
+          title: T('errTitle'),
+          message: T('errMsg')
         });
       }
     });
@@ -581,20 +681,20 @@
     if (!stats) return;
     ensureStyles();
     const parts = [];
-    if (stats.passedLevels > 0) parts.push('已通過 ' + stats.passedLevels + ' 級');
-    if (stats.wrongCount > 0) parts.push(stats.wrongCount + ' 題課程錯題');
-    if (stats.duelWrongCount > 0) parts.push(stats.duelWrongCount + ' 題對戰錯題');
-    if (stats.practicesCount > 0) parts.push(stats.practicesCount + ' 個實作');
-    const detail = parts.length ? '（' + parts.join('、') + '）' : '（含設定與偏好）';
+    if (stats.passedLevels > 0) parts.push(T('passed')(stats.passedLevels));
+    if (stats.wrongCount > 0) parts.push(T('wrong')(stats.wrongCount));
+    if (stats.duelWrongCount > 0) parts.push(T('duelWrong')(stats.duelWrongCount));
+    if (stats.practicesCount > 0) parts.push(T('practices')(stats.practicesCount));
+    const detail = parts.length ? T('openParen') + parts.join(T('sep')) + T('closeParen') : T('prefsFallback');
     const banner = doc.createElement('div');
     banner.id = 'arcoMigrateBanner';
     banner.setAttribute('role', 'status');
     banner.setAttribute('aria-live', 'polite');
     const msg = doc.createElement('span');
-    msg.textContent = '✅ 已從舊網址成功匯入學習紀錄 ' + detail;
+    msg.textContent = T('donePrefix') + detail;
     const close = doc.createElement('button');
     close.type = 'button';
-    close.textContent = '知道了';
+    close.textContent = T('gotIt');
     close.addEventListener('click', () => banner.remove());
     banner.append(msg, close);
     doc.body.appendChild(banner);
@@ -608,14 +708,14 @@
     const hash = root.location.hash || '';
 
     if (hash.startsWith('#arco-migrate=') || hash.startsWith('#arco-migrate-raw=')) {
-      showLoadingOverlay('正在匯入搬家紀錄…', '請稍候，正在安全合併至本機進度。');
+      showLoadingOverlay(T('hashTitle'), T('hashMsg'));
       try {
         await importFromText(hash);
       } catch (_) {
         openImportModal({
           routeMode: true,
-          title: '網址匯入失敗',
-          message: '請改用搬家代碼或下載的 .json 檔案匯入，舊網址的紀錄不會遺失。'
+          title: T('hashFailTitle'),
+          message: T('hashFailMsg')
         });
       }
       return;
